@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <meta name="description" content="FocusMate AI helps you plan your day, organize tasks and make steady progress.">
+  <title>FocusMate AI — Your day, organized</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="FocusMate AI home">
+        <span class="brand-mark">✦</span><span>FocusMate <b>AI</b></span>
+      </a>
+      <p class="side-label">WORKSPACE</p>
+      <nav aria-label="Main navigation">
+        <button class="nav-item active" data-filter="All"><span>▦</span> Overview</button>
+        <button class="nav-item" data-filter="Today"><span>◷</span> Today</button>
+        <button class="nav-item" data-filter="Pending"><span>○</span> Upcoming</button>
+        <button class="nav-item" data-filter="Completed"><span>✓</span> Completed</button>
+      </nav>
+      <p class="side-label">CATEGORIES</p>
+      <nav aria-label="Categories">
+        <button class="nav-item" data-filter="Work"><i class="dot work"></i> Work</button>
+        <button class="nav-item" data-filter="Personal"><i class="dot personal"></i> Personal</button>
+        <button class="nav-item" data-filter="Learning"><i class="dot learning"></i> Learning</button>
+        <button class="nav-item" data-filter="Health"><i class="dot health"></i> Health</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip-card"><span>✧ A little progress</span><p>every day adds up.</p></div>
+        <span class="version">FOCUSMATE AI · PREVIEW 1.0</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">✦</span> FocusMate <b>AI</b></div>
+        <div class="date-label" id="todayLabel"></div>
+        <button class="avatar" aria-label="Profile">F</button>
+      </header>
+
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">YOUR PERSONAL PRODUCTIVITY SPACE</p>
+          <h1>Make room for <span>what matters.</span></h1>
+          <p class="subhead">A clear plan turns busy days into meaningful progress.</p>
+        </div>
+        <div class="welcome-art" aria-hidden="true"><div class="sun"></div><div class="hill hill-one"></div><div class="hill hill-two"></div><span>✦</span></div>
+      </section>
+
+      <section class="stats" aria-label="Task statistics">
+        <article class="stat-card"><div class="stat-icon purple">▦</div><p>Total tasks</p><strong id="totalCount">0</strong><small>In your workspace</small></article>
+        <article class="stat-card"><div class="stat-icon green">✓</div><p>Completed</p><strong id="doneCount">0</strong><small>One step at a time</small></article>
+        <article class="stat-card"><div class="stat-icon orange">◷</div><p>Remaining</p><strong id="remainingCount">0</strong><small>Ready when you are</small></article>
+        <article class="stat-card progress-card"><div class="progress-head"><p>Daily progress</p><strong id="progressPercent">0%</strong></div><div class="progress-track"><div id="progressBar"></div></div><small id="progressCaption">Let's get started.</small></article>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel tasks-panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">YOUR WORKSPACE</p><h2 id="listTitle">Your tasks</h2></div>
+            <button class="primary-btn" id="openAdd">＋ Add task</button>
+          </div>
+          <div class="toolbar">
+            <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search your tasks…" aria-label="Search tasks"></label>
+            <select id="sortSelect" aria-label="Sort tasks"><option value="priority">Priority</option><option value="newest">Newest</option><option value="az">A–Z</option></select>
+          </div>
+          <div id="taskList" class="task-list"></div>
+          <div id="emptyState" class="empty-state"><div>✧</div><h3>No tasks here yet</h3><p>Add a task and give your day some direction.</p><button class="text-btn" id="emptyAdd">Create your first task →</button></div>
+        </section>
+
+        <aside class="right-column">
+          <section class="panel assistant-panel">
+            <div class="assistant-icon">✦</div>
+            <p class="eyebrow">FOCUSMATE GUIDE</p>
+            <h2>A thoughtful next step.</h2>
+            <p class="assistant-copy">Get a simple suggestion based on your task priorities.</p>
+            <div class="suggestion" id="suggestionBox">Your next step will appear here when you're ready.</div>
+            <button class="secondary-btn" id="suggestBtn">✧ Suggest my next task</button>
+            <p class="disclaimer">Preview feature: suggestions are generated on your device using task priority rules, not a connected AI model.</p>
+          </section>
+          <section class="panel focus-panel">
+            <p class="eyebrow">A QUICK REMINDER</p>
+            <h3>Focus on progress, not perfection.</h3>
+            <p>Choose one useful thing and begin there. You can adjust your plan as the day changes.</p>
+          </section>
+        </aside>
+      </div>
+      <footer>Made for meaningful progress <span>✦</span></footer>
+    </main>
+  </div>
+
+  <dialog id="taskDialog">
+    <form id="taskForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">MAKE IT HAPPEN</p><h2>Add a task</h2></div><button type="button" class="close-btn" id="closeDialog" aria-label="Close">×</button></div>
+      <label class="field-label" for="taskName">Task name</label>
+      <input id="taskName" name="taskName" maxlength="100" required placeholder="e.g. Prepare project notes">
+      <div class="form-row">
+        <div><label class="field-label" for="taskCategory">Category</label><select id="taskCategory"><option>Personal</option><option>Work</option><option>Learning</option><option>Health</option></select></div>
+        <div><label class="field-label" for="taskPriority">Priority</label><select id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select></div>
+      </div>
+      <label class="field-label" for="taskDue">Due date (optional)</label>
+      <input id="taskDue" type="date">
+      <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancelDialog">Cancel</button><button class="primary-btn" type="submit">Save task</button></div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
