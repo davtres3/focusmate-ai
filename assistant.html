@@ -100,8 +100,19 @@ form.addEventListener("submit", function(event) {
 
   const reply = document.createElement("div");
   reply.className = "message assistant";
-  reply.textContent =
-    "Thanks for sharing! I'm being prepared to help you plan, organise tasks and stay focused. Real AI responses will be connected in a later update.";
+  const savedTasks = JSON.parse(localStorage.getItem("focusmate.tasks.v1") || "[]");
+const pendingTasks = savedTasks.filter(task => !task.done);
+
+if (!pendingTasks.length) {
+  reply.textContent = "Your task list is clear! Add a task to get started.";
+} else {
+  const rank = { High: 1, Medium: 2, Low: 3 };
+  const nextTask = [...pendingTasks].sort(
+    (a, b) => (rank[a.priority] || 4) - (rank[b.priority] || 4)
+  )[0];
+
+  reply.textContent = `I suggest starting with "${nextTask.name}". It has ${nextTask.priority} priority. Focus on this one task, then review your progress.`;
+}
   chat.appendChild(reply);
 
   input.value = "";
