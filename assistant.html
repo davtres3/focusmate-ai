@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FocusMate AI Assistant</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #17171c;
+  color: #f5f3ff;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 24px 18px;
+  background: #202027;
+  border-bottom: 1px solid #393943;
+}
+h1 { margin: 0; color: #a78bfa; }
+header p { color: #aaa8b8; }
+main {
+  max-width: 650px;
+  margin: 30px auto;
+  padding: 18px;
+}
+.chat {
+  background: #22222a;
+  border: 1px solid #393943;
+  border-radius: 16px;
+  padding: 18px;
+  min-height: 350px;
+}
+.message {
+  padding: 13px;
+  margin: 12px 0;
+  border-radius: 12px;
+  line-height: 1.5;
+  background: #30303b;
+}
+.user { background: #5541a5; margin-left: 35px; }
+.assistant { margin-right: 35px; }
+form { display: flex; gap: 8px; margin-top: 16px; }
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #555;
+  background: #17171c;
+  color: white;
+}
+button {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 17px;
+  background: #7958e8;
+  color: white;
+  font-weight: bold;
+}
+.note { color: #aaa8b8; font-size: 13px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<header>
+  <h1>FocusMate AI</h1>
+  <p>Your personal productivity assistant</p>
+</header>
+<main>
+  <h2>AI Assistant</h2>
+  <div class="chat" id="chat">
+    <div class="message assistant">
+      Hello! I'm your FocusMate assistant.
+      What would you like help planning today?
+    </div>
+  </div>
+  <form id="chatForm">
+    <input id="messageInput" placeholder="Type your message..." required>
+    <button type="submit">Send</button>
+  </form>
+  <p class="note">
+    Chat interface preview. The real AI connection will be added later.
+  </p>
+</main>
+<script>
+const form = document.getElementById("chatForm");
+const input = document.getElementById("messageInput");
+const chat = document.getElementById("chat");
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+  const message = input.value.trim();
+  if (!message) return;
+
+  const userMessage = document.createElement("div");
+  userMessage.className = "message user";
+  userMessage.textContent = message;
+  chat.appendChild(userMessage);
+
+  const reply = document.createElement("div");
+  reply.className = "message assistant";
+  reply.textContent =
+    "Thanks for sharing! I'm being prepared to help you plan, organise tasks and stay focused. Real AI responses will be connected in a later update.";
+  chat.appendChild(reply);
+
+  input.value = "";
+  chat.scrollIntoView({ behavior: "smooth", block: "end" });
+});
+</script>
+</body>
+  </html>
+  
